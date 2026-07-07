@@ -103,7 +103,7 @@ pub fn delete_start_file_separator_in_place(s: &mut String) {
 /// );
 /// ```
 #[inline]
-pub fn add_start_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> Cow<str> {
+pub fn add_start_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
     #[cfg(unix)]
     {
         crate::add_start_slash(s)
@@ -146,7 +146,7 @@ pub fn add_start_file_separator_in_place(s: &mut String) {
 /// );
 /// ```
 #[inline]
-pub fn add_end_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> Cow<str> {
+pub fn add_end_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
     #[cfg(unix)]
     {
         crate::add_end_slash(s)

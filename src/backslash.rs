@@ -80,7 +80,7 @@ pub fn delete_start_backslash_in_place(s: &mut String) {
 /// assert_eq!("\\path", slash_formatter::add_start_backslash("path"));
 /// ```
 #[inline]
-pub fn add_start_backslash<S: ?Sized + AsRef<str>>(s: &S) -> Cow<str> {
+pub fn add_start_backslash<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
     let s = s.as_ref();
 
     if s.starts_with('\\') {
@@ -112,7 +112,7 @@ pub fn add_start_backslash_in_place(s: &mut String) {
 /// assert_eq!("path\\", slash_formatter::add_end_backslash("path"));
 /// ```
 #[inline]
-pub fn add_end_backslash<S: ?Sized + AsRef<str>>(s: &S) -> Cow<str> {
+pub fn add_end_backslash<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
     let s = s.as_ref();
 
     if s.ends_with('\\') {
