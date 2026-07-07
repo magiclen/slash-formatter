@@ -13,7 +13,7 @@ use alloc::{borrow::Cow, string::String};
 /// ```
 #[inline]
 pub fn delete_end_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> &str {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::delete_end_slash(s)
     }
@@ -36,7 +36,7 @@ pub fn delete_end_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> &str {
 /// ```
 #[inline]
 pub fn delete_end_file_separator_in_place(s: &mut String) {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::delete_end_slash_in_place(s)
     }
@@ -60,7 +60,7 @@ pub fn delete_end_file_separator_in_place(s: &mut String) {
 /// ```
 #[inline]
 pub fn delete_start_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> &str {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::delete_start_slash(s)
     }
@@ -83,7 +83,7 @@ pub fn delete_start_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> &str {
 /// ```
 #[inline]
 pub fn delete_start_file_separator_in_place(s: &mut String) {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::delete_start_slash_in_place(s)
     }
@@ -104,7 +104,7 @@ pub fn delete_start_file_separator_in_place(s: &mut String) {
 /// ```
 #[inline]
 pub fn add_start_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::add_start_slash(s)
     }
@@ -126,7 +126,7 @@ pub fn add_start_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
 /// ```
 #[inline]
 pub fn add_start_file_separator_in_place(s: &mut String) {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::add_start_slash_in_place(s)
     }
@@ -147,7 +147,7 @@ pub fn add_start_file_separator_in_place(s: &mut String) {
 /// ```
 #[inline]
 pub fn add_end_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::add_end_slash(s)
     }
@@ -169,7 +169,7 @@ pub fn add_end_file_separator<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
 /// ```
 #[inline]
 pub fn add_end_file_separator_in_place(s: &mut String) {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::add_end_slash_in_place(s)
     }
@@ -193,7 +193,7 @@ pub fn add_end_file_separator_in_place(s: &mut String) {
 /// ```
 #[inline]
 pub fn concat_with_file_separator<S1: Into<String>, S2: AsRef<str>>(s1: S1, s2: S2) -> String {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::concat_with_slash(s1, s2)
     }
@@ -218,7 +218,7 @@ pub fn concat_with_file_separator<S1: Into<String>, S2: AsRef<str>>(s1: S1, s2: 
 /// ```
 #[inline]
 pub fn concat_with_file_separator_in_place<S2: AsRef<str>>(s1: &mut String, s2: S2) {
-    #[cfg(unix)]
+    #[cfg(not(windows))]
     {
         crate::concat_with_slash_in_place(s1, s2)
     }
@@ -229,7 +229,7 @@ pub fn concat_with_file_separator_in_place<S2: AsRef<str>>(s1: &mut String, s2: 
     }
 }
 
-#[cfg(unix)]
+#[cfg(not(windows))]
 /**
 Concatenate multiple strings with `FILE_SEPARATOR`. It can also be used to get the literal `FILE_SEPARATOR`.
 
@@ -271,7 +271,7 @@ macro_rules! file_separator {
     };
 }
 
-#[cfg(unix)]
+#[cfg(not(windows))]
 /**
 Concatenate multiple strings with `FILE_SEPARATOR`. It can also be used to get the literal `FILE_SEPARATOR`.
 
@@ -309,7 +309,7 @@ macro_rules! file_separator_in_place {
     };
 }
 
-#[cfg(unix)]
+#[cfg(not(windows))]
 /**
 Concatenates literals into a static string slice separated by `FILE_SEPARATOR`. Prefixes and suffixes can also be added.
 

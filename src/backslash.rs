@@ -4,6 +4,7 @@ use alloc::{borrow::Cow, string::String};
 ///
 /// ```
 /// assert_eq!("path", slash_formatter::delete_end_backslash("path\\"));
+/// assert_eq!("\\", slash_formatter::delete_end_backslash("\\"));
 /// ```
 #[inline]
 pub fn delete_end_backslash<S: ?Sized + AsRef<str>>(s: &S) -> &str {
@@ -12,6 +13,7 @@ pub fn delete_end_backslash<S: ?Sized + AsRef<str>>(s: &S) -> &str {
     let length = s.len();
 
     if length > 1 && s.ends_with('\\') {
+        // SAFETY: The string ends with the one-byte backslash and length is greater than one, so the shortened byte range stays on a UTF-8 boundary.
         unsafe { s.get_unchecked(..length - 1) }
     } else {
         s
@@ -32,6 +34,7 @@ pub fn delete_end_backslash_in_place(s: &mut String) {
     let length = s.len();
 
     if length > 1 && s.ends_with('\\') {
+        // SAFETY: The removed byte is the trailing one-byte backslash, so the remaining bytes keep the original valid UTF-8 prefix.
         unsafe {
             s.as_mut_vec().set_len(length - 1);
         }
@@ -42,6 +45,7 @@ pub fn delete_end_backslash_in_place(s: &mut String) {
 ///
 /// ```
 /// assert_eq!("path", slash_formatter::delete_start_backslash("\\path"));
+/// assert_eq!("\\", slash_formatter::delete_start_backslash("\\"));
 /// ```
 #[inline]
 pub fn delete_start_backslash<S: ?Sized + AsRef<str>>(s: &S) -> &str {
@@ -50,6 +54,7 @@ pub fn delete_start_backslash<S: ?Sized + AsRef<str>>(s: &S) -> &str {
     let length = s.len();
 
     if length > 1 && s.starts_with('\\') {
+        // SAFETY: The string starts with the one-byte backslash and length is greater than one, so byte index 1 is a valid UTF-8 boundary.
         unsafe { s.get_unchecked(1..) }
     } else {
         s
@@ -86,7 +91,12 @@ pub fn add_start_backslash<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
     if s.starts_with('\\') {
         Cow::from(s)
     } else {
-        Cow::from(format!("\\{}", s))
+        let mut string = String::with_capacity(s.len() + 1);
+
+        string.push('\\');
+        string.push_str(s);
+
+        Cow::from(string)
     }
 }
 
@@ -118,7 +128,12 @@ pub fn add_end_backslash<S: ?Sized + AsRef<str>>(s: &S) -> Cow<'_, str> {
     if s.ends_with('\\') {
         Cow::from(s)
     } else {
-        Cow::from(format!("{}\\", s))
+        let mut string = String::with_capacity(s.len() + 1);
+
+        string.push_str(s);
+        string.push('\\');
+
+        Cow::from(string)
     }
 }
 

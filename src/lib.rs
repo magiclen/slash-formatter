@@ -10,7 +10,6 @@ To see examples, check out the documentation for each function.
 
 #![no_std]
 
-#[macro_use]
 extern crate alloc;
 
 mod backslash;
